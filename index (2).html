@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi UPKP — Alternatif Lengkap</title>
+<style>
+body{font-family:Inter, system-ui, Arial, sans-serif; background:#f7fafc; color:#0f1724; margin:0; padding:20px;}
+.wrap{max-width:980px;margin:0 auto;}
+.header{display:flex;justify-content:space-between;align-items:center;}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,30,60,0.06);margin-top:16px;}
+.sections{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.section-btn{padding:8px 10px;border-radius:8px;border:1px solid #e6eef9;background:#fff;cursor:pointer;}
+.q{border-radius:12px;padding:12px;border:1px solid #eef4fb;background:#fff;margin-bottom:12px;}
+.options label{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;border:1px solid #f0f5fb;cursor:pointer;min-height:44px;}
+.btn{background:#0b76d0;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;}
+.small{color:#667085;font-size:13px;}
+@media(min-width:900px){.header{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div><h1>Simulasi UPKP — Versi Alternatif Lengkap</h1><div class="small">100 soal — siap diupload ke GitHub Pages</div></div>
+  </div>
+
+  <div class="card">
+    <strong>Bagian</strong>
+    <div class="sections" id="sections"></div>
+    <hr style="margin:12px 0;border:none;height:1px;background:#eef4fb;border-radius:4px">
+    <div id="content"></div>
+    <div id="resultArea"></div>
+    <div style="margin-top:12px"><button class="btn" id="startBtn">Mulai Simulasi</button> <button class="btn" id="downloadBtn" style="background:#34d399">Unduh Ringkasan</button></div>
+  </div>
+</div>
+<script>
+
+const QUESTIONS = [
+  {
+    "id": 0,
+    "section": "Pancasila",
+    "q": "Apa makna Pancasila sebagai dasar negara Indonesia?",
+    "opts": [
+      "Dasar nilai dan pandangan hidup bangsa",
+      "Slogan politik sementara",
+      "Peraturan perundang-undangan teknis",
+      "Instruksi pemerintahan",
+      "Deklarasi partai"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 1,
+    "section": "Pancasila",
+    "q": "Salah satu tujuan pengamalan sila Kemanusiaan yang adil dan beradab adalah…",
+    "opts": [
+      "Menghormati hak asasi manusia",
+      "Mengutamakan kelompok sendiri",
+      "Menetapkan agama negara",
+      "Mendorong diskriminasi",
+      "Menghapus sistem hukum"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 2,
+    "section": "Pancasila",
+    "q": "Prinsip musyawarah untuk mufakat paling erat kaitannya dengan sila ke…",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 3,
+    "section": "Pancasila",
+    "q": "Contoh konkret pelaksanaan nilai persatuan dalam Pancasila adalah…",
+    "opts": [
+      "Gotong royong antarwarga",
+      "Pemecahan komunitas berdasarkan suku",
+      "Eksklusivitas kelompok",
+      "Diskriminasi agama",
+      "Penutupan akses publik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 4,
+    "section": "Pancasila",
+    "q": "Mengapa toleransi beragama penting dalam konteks Pancasila?",
+    "opts": [
+      "Menjaga kerukunan masyarakat beragam agama",
+      "Memaksakan satu agama",
+      "Membatasi kebebasan beragama",
+      "Menghapus keberagaman",
+      "Mengutamakan ritual formal"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 5,
+    "section": "Pancasila",
+    "q": "Fungsi Pancasila sebagai ideologi negara berarti…",
+    "opts": [
+      "Menjadi panduan kebijakan dan tindakan negara",
+      "Hanya sebagai simbol upacara",
+      "Hanya untuk pendidikan sekolah",
+      "Tidak berhubungan dengan hukum",
+      "Hanya pedoman partai"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 6,
+    "section": "Pancasila",
+    "q": "Salah satu ancaman terhadap nilai Pancasila adalah…",
+    "opts": [
+      "Intoleransi sektarian",
+      "Gotong royong",
+      "Musyawarah",
+      "Keadilan sosial",
+      "Kepedulian sosial"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 7,
+    "section": "Pancasila",
+    "q": "Nilai keadilan sosial pada sila ke-5 menuntut pemerintah untuk…",
+    "opts": [
+      "Menyusun kebijakan pro-rakyat dan pemerataan",
+      "Mengutamakan keuntungan kelompok elite",
+      "Mengurangi subsidi untuk masyarakat miskin",
+      "Menghapus program sosial",
+      "Memberi monopoli pada swasta"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 8,
+    "section": "Pancasila",
+    "q": "Perilaku yang tidak sesuai dengan semangat Pancasila yaitu…",
+    "opts": [
+      "Korupsi dan diskriminasi",
+      "Gotong royong antarwarga",
+      "Musyawarah mufakat",
+      "Penghormatan antaragama",
+      "Pemberdayaan masyarakat"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 9,
+    "section": "Pancasila",
+    "q": "Pancasila dianggap inklusif karena…",
+    "opts": [
+      "Menerima perbedaan suku, agama, dan budaya dalam satu bingkai kebangsaan",
+      "Memaksa homogenitas budaya",
+      "Menetapkan satu identitas tunggal",
+      "Menghapus tradisi lokal",
+      "Mengutamakan satu kelompok"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 10,
+    "section": "UUD 1945",
+    "q": "Berapa jumlah amandemen yang dilakukan pada UUD 1945 selama periode 1999–2002?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 11,
+    "section": "UUD 1945",
+    "q": "Bagian pembukaan UUD 1945 paling menekankan pada…",
+    "opts": [
+      "Cita-cita dan tujuan negara",
+      "Detail teknis pemerintahan",
+      "Perincian anggaran",
+      "Aturan prosedural kantor",
+      "Instruksi kementerian"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 12,
+    "section": "UUD 1945",
+    "q": "Menurut UUD 1945, kedaulatan berada di tangan…",
+    "opts": [
+      "Rakyat",
+      "Presiden",
+      "DPR",
+      "Mahkamah Agung",
+      "Gubernur"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 13,
+    "section": "UUD 1945",
+    "q": "Salah satu lembaga negara yang lahir pasca-amandemen UUD 1945 adalah…",
+    "opts": [
+      "Mahkamah Konstitusi",
+      "Komisi Pemilihan Umum (KPU)",
+      "Dewan Kelurahan",
+      "Dewan Sekolah",
+      "Badan Usaha Milik Negara"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 14,
+    "section": "UUD 1945",
+    "q": "Batang tubuh UUD 1945 memuat…",
+    "opts": [
+      "Pasal-pasal yang mengatur penyelenggaraan negara",
+      "Sejarah proklamasi",
+      "Pedoman upacara",
+      "Daftar tokoh bangsa",
+      "Panduan pendidikan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 15,
+    "section": "UUD 1945",
+    "q": "Perubahan UUD 1945 harus melalui mekanisme yang ditetapkan agar…",
+    "opts": [
+      "Berlaku sah dan konstitusional",
+      "Dapat diubah oleh satu oknum",
+      "Dilakukan diam-diam",
+      "Tidak perlu persetujuan DPR",
+      "Langsung berlaku tanpa uji publik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 16,
+    "section": "UUD 1945",
+    "q": "Salah satu tujuan aturan peralihan dalam konstitusi adalah…",
+    "opts": [
+      "Mengatur ketentuan sementara saat perubahan berlaku",
+      "Menyusun anggaran",
+      "Menetapkan tata upacara",
+      "Menentukan bahasa resmi",
+      "Mengganti sistem pendidikan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 17,
+    "section": "UUD 1945",
+    "q": "Penguatan hak asasi manusia dalam UUD 1945 pasca-amandemen bertujuan untuk…",
+    "opts": [
+      "Memberikan perlindungan hukum yang lebih jelas bagi warga",
+      "Memberi kekebalan bagi pejabat",
+      "Menghilangkan HAM",
+      "Melemahkan lembaga pengawas",
+      "Menghapus kebebasan berpendapat"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 18,
+    "section": "UUD 1945",
+    "q": "Sistem pemerintahan yang diatur UUD 1945 adalah bentuk…",
+    "opts": [
+      "Republik presidensial",
+      "Monarki konstitusional",
+      "Parlemen absolut",
+      "Teokrasi",
+      "Federasi kuat"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 19,
+    "section": "UUD 1945",
+    "q": "Sumber hukum tertinggi di Indonesia menurut konstitusi adalah…",
+    "opts": [
+      "UUD 1945",
+      "Peraturan daerah",
+      "Surat edaran",
+      "Peraturan internal",
+      "Aturan organisasi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 20,
+    "section": "Sejarah Indonesia",
+    "q": "Perjanjian Linggarjati pada dasarnya mengatur hubungan antara…",
+    "opts": [
+      "Republik Indonesia dan Pemerintah Belanda",
+      "Kerajaan lokal dan VOC",
+      "Serikat pekerja dan negara",
+      "Organisasi pemuda dan pemerintah",
+      "Partai politik dan tentara"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 21,
+    "section": "Sejarah Indonesia",
+    "q": "Peristiwa Proklamasi Kemerdekaan Indonesia terjadi pada tanggal…",
+    "opts": [
+      "17 Agustus 1945",
+      "1 Juni 1945",
+      "10 November 1945",
+      "20 Mei 1908",
+      "5 September 1949"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 22,
+    "section": "Sejarah Indonesia",
+    "q": "Salah satu organisasi pergerakan nasional yang lahir pada awal abad ke-20 adalah…",
+    "opts": [
+      "Budi Utomo",
+      "Partai Komunis Indonesia",
+      "Golongan Karya",
+      "PKI Baru",
+      "Laskar Islam"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 23,
+    "section": "Sejarah Indonesia",
+    "q": "Peristiwa Bandung Lautan Api terjadi dalam konteks…",
+    "opts": [
+      "Perjuangan mempertahankan kemerdekaan tahun 1945",
+      "Perang saudara modern",
+      "Kongres pemuda",
+      "Gerakan reformasi 1998",
+      "Perang dunia I"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 24,
+    "section": "Sejarah Indonesia",
+    "q": "Salah satu tokoh kemerdekaan yang terkenal sebagai orator adalah…",
+    "opts": [
+      "Ir. Soekarno",
+      "R.A. Kartini",
+      "Wage Rudolf Supratman",
+      "Sutan Sjahrir",
+      "Dewi Sartika"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 25,
+    "section": "Sejarah Indonesia",
+    "q": "Konferensi Asia-Afrika 1955 bertujuan memperkuat…",
+    "opts": [
+      "Kerja sama negara-negara Asia dan Afrika melawan kolonialisme",
+      "Pembentukan blok militer",
+      "Integrasi ekonomi Eropa",
+      "Pembentukan koloni baru",
+      "Monopoli dagang"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 26,
+    "section": "Sejarah Indonesia",
+    "q": "Peristiwa Renville berkaitan dengan upaya…",
+    "opts": [
+      "Menengahi konflik militer antara Republik dan Belanda",
+      "Mengatur pendidikan nasional",
+      "Menyusun konstitusi baru",
+      "Pembentukan kabinet",
+      "Perundingan dagang"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 27,
+    "section": "Sejarah Indonesia",
+    "q": "Operasi militer berdimensi besar pada awal kemerdekaan di Indonesia termasuk…",
+    "opts": [
+      "Pertempuran Surabaya 1945",
+      "Perang Punic",
+      "Perang Napoleon",
+      "Invasi Mongolia",
+      "Perang Boer"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 28,
+    "section": "Sejarah Indonesia",
+    "q": "Salah satu dampak era Orde Baru terhadap pembangunan adalah…",
+    "opts": [
+      "Proyek infrastruktur masif dan pembangunan terpusat",
+      "Penghapusan sekolah",
+      "Penurunan ekspor",
+      "Penutupan pelabuhan",
+      "Larangan berdagang"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 29,
+    "section": "Sejarah Indonesia",
+    "q": "Reformasi 1998 terkenal karena menuntut…",
+    "opts": [
+      "Perubahan sistem politik dan pemberantasan KKN",
+      "Pembentukan kerajaan baru",
+      "Pembatasan kebebasan pers",
+      "Penguatan monopoli",
+      "Penghapusan pendidikan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 30,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Makna semboyan 'Bhinneka Tunggal Ika' adalah…",
+    "opts": [
+      "Berbeda-beda tetapi tetap satu",
+      "Satu bahasa untuk semua",
+      "Satu agama untuk semua",
+      "Keseragaman total",
+      "Penghapusan budaya lokal"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 31,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Semboyan Bhinneka Tunggal Ika diambil dari karya sastra Jawa bernama…",
+    "opts": [
+      "Sutasoma",
+      "Negarakertagama",
+      "Arjunawiwaha",
+      "Prasasti Ciaruteun",
+      "Kakawin Ramayana"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 32,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Contoh nyata implementasi Bhinneka dalam kehidupan sehari-hari adalah…",
+    "opts": [
+      "Menghormati perbedaan agama dan budaya",
+      "Memaksa homogenitas budaya",
+      "Diskriminasi rasial",
+      "Eksklusif komunitas",
+      "Penutupan kebudayaan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 33,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Untuk menjaga kebhinekaan, kebijakan publik sebaiknya…",
+    "opts": [
+      "Menjamin perlindungan hak dan ruang budaya tiap kelompok",
+      "Mewajibkan satu budaya",
+      "Menghapus bahasa daerah",
+      "Membatasi tradisi lokal",
+      "Memonopoli budaya"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 34,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Konflik antarkelompok dapat diredam melalui…",
+    "opts": [
+      "Dialog antar komunitas",
+      "Provokasi media",
+      "Eksklusi sosial",
+      "Segregasi wilayah",
+      "Penutupan akses publik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 35,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Peran pendidikan dalam mempertahankan kebhinekaan adalah…",
+    "opts": [
+      "Mengedukasi toleransi dan sejarah multi-kultural",
+      "Menghapus sejarah lokal",
+      "Mengajarkan satu budaya saja",
+      "Memprioritaskan satu etnis",
+      "Mengisolasi anak dari budaya lain"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 36,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Budaya lokal akan lestari jika…",
+    "opts": [
+      "Diberdayakan dan dihargai dalam kebijakan publik",
+      "Dilarang",
+      "Diseragamkan",
+      "Dibongkar",
+      "Dilupakan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 37,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Sikap yang mencerminkan Bhinneka adalah…",
+    "opts": [
+      "Menghargai perbedaan pendapat",
+      "Mengejek budaya lain",
+      "Mengucilkan kelompok kecil",
+      "Memaksakan norma tunggal",
+      "Menolak dialog"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 38,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Simbol negara yang mencerminkan keberagaman adalah…",
+    "opts": [
+      "Garuda Pancasila",
+      "Bendera partai",
+      "Logo perusahaan",
+      "Maskot wisata",
+      "Emblem klub"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 39,
+    "section": "Bhinneka Tunggal Ika",
+    "q": "Pendekatan pemolisian sosial untuk merawat kebhinekaan meliputi…",
+    "opts": [
+      "Keterlibatan masyarakat dan dialog lintas kelompok",
+      "Pengasingan kelompok minoritas",
+      "Larangan beribadah",
+      "Penutupan kegiatan budaya",
+      "Pembatasan pendidikan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 40,
+    "section": "Wawasan Nusantara",
+    "q": "Konsep Wawasan Nusantara menekankan pada…",
+    "opts": [
+      "Kesatuan wilayah dan kepentingan nasional",
+      "Pemisahan wilayah",
+      "Dominasi satu daerah",
+      "Isolasi negara",
+      "Pemecahan pulau"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 41,
+    "section": "Wawasan Nusantara",
+    "q": "Sebagai negara kepulauan, strategi pertahanan yang tepat adalah memperkuat…",
+    "opts": [
+      "Kekuatan maritim dan pengamanan perbatasan laut",
+      "Pasukan darat saja",
+      "Pertahanan udara saja",
+      "Monopoli ekonomi",
+      "Isolasi perdagangan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 42,
+    "section": "Wawasan Nusantara",
+    "q": "Konsep geopolitik Wawasan Nusantara memandang laut sebagai…",
+    "opts": [
+      "Ruang hidup dan sumber daya strategis",
+      "Hambatan",
+      "Wilayah tak berguna",
+      "Hanya jalur perdagangan kecil",
+      "Wilayah privat"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 43,
+    "section": "Wawasan Nusantara",
+    "q": "Penerapan Wawasan Nusantara dalam pembangunan daerah berarti…",
+    "opts": [
+      "Menyelaraskan kebijakan daerah dengan kepentingan nasional",
+      "Mengutamakan kepentingan lokal tanpa koordinasi",
+      "Mengabaikan sumber daya lokal",
+      "Isolasi daerah",
+      "Penghapusan otonomi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 44,
+    "section": "Wawasan Nusantara",
+    "q": "Ancaman yang merongrong wawasan nusantara antara lain…",
+    "opts": [
+      "Ancaman separatisme dan klaim wilayah asing",
+      "Koordinasi antar daerah",
+      "Kerja sama internasional",
+      "Investasi asing",
+      "Pariwisata"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 45,
+    "section": "Wawasan Nusantara",
+    "q": "Salah satu dimensi penting dalam wawasan nusantara adalah…",
+    "opts": [
+      "Politik, ekonomi, sosial, dan pertahanan",
+      "Pariwisata saja",
+      "Hanya kebudayaan",
+      "Hanya iklim",
+      "Hanya demografi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 46,
+    "section": "Wawasan Nusantara",
+    "q": "Penguatan konektivitas antar pulau membantu…",
+    "opts": [
+      "Meningkatkan integrasi nasional dan ekonomi",
+      "Memperbesar ketergantungan",
+      "Memecah wilayah",
+      "Mengurangi mobilitas",
+      "Menurunkan kualitas hidup"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 47,
+    "section": "Wawasan Nusantara",
+    "q": "Kebijakan sumber daya maritim yang bijak harus mempertimbangkan…",
+    "opts": [
+      "Keberlanjutan dan kedaulatan",
+      "Eksploitasi tanpa batas",
+      "Privatisasi total",
+      "Penutupan akses nelayan",
+      "Pengabaian lingkungan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 48,
+    "section": "Wawasan Nusantara",
+    "q": "Peran diplomasi maritim penting untuk…",
+    "opts": [
+      "Menjaga hak kedaulatan laut dan kerjasama regional",
+      "Menutup pelabuhan",
+      "Mengabaikan klaim sah",
+      "Mempersempit perdagangan",
+      "Meningkatkan konflik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 49,
+    "section": "Wawasan Nusantara",
+    "q": "Wawasan Nusantara mendorong pembangunan yang…",
+    "opts": [
+      "Berbasis pada potensi wilayah dan kepentingan nasional",
+      "Menjauh dari kebutuhan lokal",
+      "Mengabaikan masyarakat pesisir",
+      "Hanya pusat kota yang diuntungkan",
+      "Hanya industri berat"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 50,
+    "section": "Ketahanan Nasional",
+    "q": "Ketahanan nasional mencakup aspek-aspek seperti…",
+    "opts": [
+      "Ideologi, politik, ekonomi, sosial, budaya, pertahanan",
+      "Hanya militer",
+      "Hanya ekonomi",
+      "Hanya budaya",
+      "Hanya teknologi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 51,
+    "section": "Ketahanan Nasional",
+    "q": "Salah satu pilar penting ketahanan sosial adalah…",
+    "opts": [
+      "Solidaritas dan jaring pengaman sosial",
+      "Isolasi komunitas",
+      "Penutupan bantuan",
+      "Diskriminasi sosial",
+      "Penghapusan layanan publik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 52,
+    "section": "Ketahanan Nasional",
+    "q": "Ketahanan ekonomi dapat ditingkatkan melalui…",
+    "opts": [
+      "Diversifikasi ekonomi dan penguatan ketahanan pangan",
+      "Ketergantungan impor tunggal",
+      "Pemotongan investasi",
+      "Penghapusan UMKM",
+      "Monopoli sektor"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 53,
+    "section": "Ketahanan Nasional",
+    "q": "Ancaman non-militer yang memengaruhi ketahanan nasional meliputi…",
+    "opts": [
+      "Bencana alam, pandemi, dan serangan siber",
+      "Hanya invasi militer",
+      "Hanya demonstrasi",
+      "Hanya film negara",
+      "Hanya musik pop"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 54,
+    "section": "Ketahanan Nasional",
+    "q": "Peran masyarakat sipil dalam ketahanan adalah…",
+    "opts": [
+      "Mengawasi kebijakan dan berpartisipasi dalam mitigasi risiko",
+      "Menyerah pada kebijakan",
+      "Mengabaikan intelijen",
+      "Menghambat bantuan",
+      "Mengisolasi komunitas"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 55,
+    "section": "Ketahanan Nasional",
+    "q": "Ketahanan budaya mendukung nasionalisme dengan…",
+    "opts": [
+      "Melestarikan identitas dan nilai-nilai lokal",
+      "Menghapus tradisi",
+      "Mengimpor budaya tunggal",
+      "Memusatkan budaya asing",
+      "Mengikhlaskan punah budaya"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 56,
+    "section": "Ketahanan Nasional",
+    "q": "Peningkatan kapasitas tanggap darurat diperlukan untuk…",
+    "opts": [
+      "Mengurangi dampak bencana terhadap masyarakat",
+      "Meningkatkan korban",
+      "Menunda evakuasi",
+      "Memperparah krisis",
+      "Menambah kekacauan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 57,
+    "section": "Ketahanan Nasional",
+    "q": "Keamanan siber menjadi bagian penting karena…",
+    "opts": [
+      "Informasi dan infrastruktur kritis terancam serangan digital",
+      "Hanya soal privasi personal",
+      "Tidak relevan dengan negara",
+      "Hanya untuk perusahaan kecil",
+      "Cerita fiksi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 58,
+    "section": "Ketahanan Nasional",
+    "q": "Ketahanan pertahanan negara juga memerlukan…",
+    "opts": [
+      "Sinergi antara TNI, Polri, dan komponen bangsa",
+      "Hanya kekuatan militer tanpa dukungan rakyat",
+      "Pengorbanan ekonomi total",
+      "Penutupan diplomasi",
+      "Pemisahan komponen nasional"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 59,
+    "section": "Ketahanan Nasional",
+    "q": "Strategi ketahanan berkelanjutan harus mempertimbangkan…",
+    "opts": [
+      "Aspek manusia, lingkungan, dan ekonomi",
+      "Hanya pertumbuhan ekonomi",
+      "Hanya pembangunan fisik",
+      "Hanya propaganda",
+      "Hanya anggaran belaka"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 60,
+    "section": "Reformasi",
+    "q": "Salah satu tujuan utama gerakan Reformasi 1998 adalah…",
+    "opts": [
+      "Penghapusan praktek korupsi, kolusi, dan nepotisme (KKN)",
+      "Penguatan otoritarianisme",
+      "Pembentukan monarki",
+      "Isolasi ekonomi",
+      "Larangan pers"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 61,
+    "section": "Reformasi",
+    "q": "Langkah penting pasca-reformasi untuk demokratisasi adalah…",
+    "opts": [
+      "Pemilihan umum yang lebih bebas dan lembaga pengawas independen",
+      "Pembatasan kebebasan berpendapat",
+      "Penguatan kontrol militer",
+      "Pembekuan parlemen",
+      "Pelarangan partai politik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 62,
+    "section": "Reformasi",
+    "q": "Pembentukan Komisi Pemberantasan Korupsi (KPK) merupakan respons terhadap…",
+    "opts": [
+      "Kebutuhan institusi independen untuk memberantas korupsi",
+      "Melemahkan supremasi hukum",
+      "Meningkatkan korupsi",
+      "Membatasi peran masyarakat",
+      "Menghapus audit publik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 63,
+    "section": "Reformasi",
+    "q": "Desentralisasi setelah reformasi bertujuan untuk…",
+    "opts": [
+      "Meningkatkan pelayanan publik dan memberi kewenangan daerah",
+      "Meningkatkan sentralisasi kekuasaan",
+      "Menghapus pemerintahan lokal",
+      "Memperluas monopoli pusat",
+      "Melemahkan pengawasan demokratis"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 64,
+    "section": "Reformasi",
+    "q": "Peran mahasiswa dalam reformasi menandakan pentingnya…",
+    "opts": [
+      "Partisipasi aktif masyarakat sipil dalam perubahan politik",
+      "Apatisme politik",
+      "Dominasi militer",
+      "Penutupan media",
+      "Penurunan kualitas pendidikan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 65,
+    "section": "Reformasi",
+    "q": "Salah satu tantangan reformasi adalah…",
+    "opts": [
+      "Memperkuat tata kelola dan menyelesaikan masalah korupsi struktural",
+      "Menghapus mekanisme akuntabilitas",
+      "Mengembalikan rezim otoriter",
+      "Menutup ruang masyarakat sipil",
+      "Menghapus pemerintahan daerah"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 66,
+    "section": "Reformasi",
+    "q": "Reformasi berhasil mendorong perubahan hukum seperti…",
+    "opts": [
+      "Penguatan perlindungan HAM dan kebebasan pers",
+      "Pelarangan kritik",
+      "Pembatasan kebebasan berorganisasi",
+      "Mereduksi ruang publik",
+      "Menghapus pengadilan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 67,
+    "section": "Reformasi",
+    "q": "Perubahan sistem politik yang dipengaruhi reformasi antara lain…",
+    "opts": [
+      "Pembatasan masa jabatan presiden dan pemilu langsung",
+      "Penetapan masa jabatan seumur hidup",
+      "Pengangkatan presiden oleh DPR saja",
+      "Pemilu tanpa pengawasan",
+      "Penghapusan partai"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 68,
+    "section": "Reformasi",
+    "q": "Mekanisme akuntabilitas yang harus diperkuat pasca-reformasi termasuk…",
+    "opts": [
+      "Transparansi anggaran dan pengawasan legislasi",
+      "Penutupan informasi publik",
+      "Pembatasan audit",
+      "Larangan pengaduan publik",
+      "Penghapusan media"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 69,
+    "section": "Reformasi",
+    "q": "Reformasi menuntut peran publik yang lebih besar dalam…",
+    "opts": [
+      "Pengawasan kebijakan publik melalui lembaga dan media",
+      "Menyerahkan semua pada elit",
+      "Meningkatkan korupsi",
+      "Mengurangi akses informasi",
+      "Menutup diskusi publik"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 70,
+    "section": "Reformasi",
+    "q": "Upaya pemberantasan korupsi yang efektif membutuhkan…",
+    "opts": [
+      "Kerjasama antar-institusi, perlindungan saksi, dan penegakan hukum konsisten",
+      "Sentralisasi tanpa kontrol",
+      "Penundaan penyidikan",
+      "Imunitas untuk koruptor",
+      "Penghapusan audit"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 71,
+    "section": "Reformasi",
+    "q": "Salah satu indikator keberhasilan reformasi adalah…",
+    "opts": [
+      "Peningkatan kualitas penyelenggaraan pemilu dan kebebasan pers",
+      "Kekuasaan tanpa batas",
+      "Pengurangan partisipasi masyarakat",
+      "Penindasan oposisi",
+      "Larangan berkumpul"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 72,
+    "section": "Reformasi",
+    "q": "Isu penting terkait reformasi ekonomi adalah…",
+    "opts": [
+      "Reformasi kebijakan fiskal dan tata kelola BUMN",
+      "Penurunan akuntabilitas",
+      "Peningkatan korupsi",
+      "Monopoli kroni",
+      "Penghapusan investasi asing"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 73,
+    "section": "Reformasi",
+    "q": "Peran lembaga pengawas independen setelah reformasi membantu…",
+    "opts": [
+      "Menjaga integritas penyelenggaraan negara",
+      "Melindungi praktek korupsi",
+      "Mengurangi transparansi",
+      "Menutup akses publik",
+      "Menghapus kontrol legislatif"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 74,
+    "section": "Reformasi",
+    "q": "Pentingnya reformasi diarahkan untuk…",
+    "opts": [
+      "Menegakkan rule of law dan memperkuat demokrasi yang berkeadilan",
+      "Mengembalikan otoritarianisme",
+      "Membatasi kebebasan warga",
+      "Mereduksi peradilan",
+      "Menghapus HAM"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 75,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Integritas dalam pelayanan publik berarti…",
+    "opts": [
+      "Bertindak jujur tanpa menerima suap",
+      "Melindungi pelaku korupsi",
+      "Mengabaikan aturan",
+      "Memberi perlakuan istimewa",
+      "Menghalalkan cara"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 76,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Contoh sikap religius di lingkungan kerja adalah…",
+    "opts": [
+      "Menghormati keyakinan rekan kerja dan menjalankan ibadah dengan tertib",
+      "Memaksakan keyakinan sendiri",
+      "Menolak hak beribadah",
+      "Mengejek kepercayaan lain",
+      "Melarang ibadah"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 77,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Sikap nasionalis yang positif misalnya…",
+    "opts": [
+      "Mengutamakan kepentingan bangsa dan memajukan produk lokal",
+      "Xenofobia terhadap warga asing",
+      "Memusuhi negara lain",
+      "Memutus kerjasama internasional",
+      "Menolak investasi asing"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 78,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Mandiri dalam konteks kerja berarti…",
+    "opts": [
+      "Bertanggung jawab dan mampu menyelesaikan tugas secara efektif",
+      "Bergantung pada orang lain",
+      "Selalu menunda tugas",
+      "Mencari kambing hitam",
+      "Tidak memiliki inisiatif"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 79,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Disiplin tercermin dari…",
+    "opts": [
+      "Kepatuhan terhadap aturan dan ketepatan waktu",
+      "Mengabaikan jadwal",
+      "Tidak hadir tanpa alasan",
+      "Suka terlambat",
+      "Tidak mematuhi perintah"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 80,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Gotong royong di kantor ditunjukkan dengan…",
+    "opts": [
+      "Bekerja sama menyelesaikan tugas bersama",
+      "Bekerja sendiri tanpa koordinasi",
+      "Menghalangi rekan kerja",
+      "Mencuri ide orang lain",
+      "Menolak kolaborasi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 81,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Sikap empati pada rekan kerja adalah…",
+    "opts": [
+      "Mendengarkan dan membantu jika sedang kesusahan",
+      "Mengabaikan keluhan",
+      "Mengejek kelemahan",
+      "Menolak bantuan",
+      "Menyerang personal"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 82,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Bersikap adil dalam penilaian kinerja berarti…",
+    "opts": [
+      "Menilai berdasarkan kinerja dan kriteria objektif",
+      "Menilai berdasarkan kedekatan pribadi",
+      "Memberi nilai sembarangan",
+      "Mengutamakan favoritisme",
+      "Menghindari evaluasi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 83,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Kreativitas di tempat kerja mendorong…",
+    "opts": [
+      "Solusi baru dan perbaikan proses",
+      "Meniru tanpa berpikir",
+      "Mengulang kegagalan",
+      "Menunda perubahan",
+      "Menolak inovasi"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 84,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Tanggung jawab profesional berarti…",
+    "opts": [
+      "Menuntaskan tugas dan menerima konsekuensi pekerjaan",
+      "Mencari kambing hitam",
+      "Mengabaikan hasil tugas",
+      "Melimpahkan tanggung jawab",
+      "Menyembunyikan kesalahan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 85,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Keteladanan pimpinan penting karena…",
+    "opts": [
+      "Menjadi contoh perilaku dan budaya organisasi",
+      "Hanya formalitas tanpa efek",
+      "Tidak relevan bagi staf",
+      "Menghambat kinerja",
+      "Menimbulkan kebingungan"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 86,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Kejujuran dalam pelaporan keuangan memastikan…",
+    "opts": [
+      "Transparansi dan akuntabilitas penggunaan anggaran",
+      "Penyalahgunaan dana",
+      "Kebocoran informasi",
+      "Pengelolaan tanpa pengawasan",
+      "Manipulasi data"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 87,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Pengambilan keputusan etis harus memperhatikan…",
+    "opts": [
+      "Dampak pada publik, hukum, dan nilai organisasi",
+      "Kenyamanan pribadi",
+      "Keuntungan semata",
+      "Tujuan politik pribadi",
+      "Mengurangi akuntabilitas"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 88,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Peran pendidikan karakter di organisasi membantu…",
+    "opts": [
+      "Menumbuhkan nilai integritas, disiplin, dan tanggung jawab",
+      "Melestarikan perilaku negatif",
+      "Mendorong kecurangan",
+      "Membingungkan pegawai",
+      "Mengurangi profesionalisme"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 89,
+    "section": "PPK (Nilai Karakter)",
+    "q": "Kepemimpinan yang inklusif ditandai dengan…",
+    "opts": [
+      "Mendengar berbagai pihak dan memberi ruang partisipasi",
+      "Memaksakan keputusan sendiri",
+      "Mengabaikan masukan",
+      "Mengecualikan kelompok tertentu",
+      "Menggandakan perintah"
+    ],
+    "answer": 0
+  }
+];
+
+// Build order by category (same counts as provided)
+const sectionsConfig = [
+  { key: "Pancasila", count: 10 },
+  { key: "UUD 1945", count: 10 },
+  { key: "Sejarah Indonesia", count: 10 },
+  { key: "Bhinneka Tunggal Ika", count: 10 },
+  { key: "Wawasan Nusantara", count: 10 },
+  { key: "Ketahanan Nasional", count: 10 },
+  { key: "Reformasi", count: 15 },
+  { key: "PPK (Nilai Karakter)", count: 15 }
+];
+
+const sectionsEl = document.getElementById('sections');
+const content = document.getElementById('content');
+const startBtn = document.getElementById('startBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+
+// Prepare order: group by section and keep original order
+let order = [];
+sectionsConfig.forEach(function(s){
+  const ids = QUESTIONS.filter(function(q){ return q.section === s.key; }).map(function(q){ return q.id; });
+  order = order.concat(ids);
+});
+
+// Render section buttons
+sectionsConfig.forEach(function(s,idx){
+  const b = document.createElement('button');
+  b.className='section-btn';
+  b.textContent = (idx+1)+'. '+s.key+' ('+s.count+')';
+  b.onclick = function(){ setActiveSection(idx); };
+  sectionsEl.appendChild(b);
+});
+
+// Answer storage (in-memory for simplicity)
+const answers = {};
+
+function renderSection(idx){
+  const sectionKey = sectionsConfig[idx].key;
+  const ids = order.filter(function(qid){ return QUESTIONS.find(function(q){ return q.id===qid; }).section === sectionKey; });
+  content.innerHTML = '<h2 style="margin:6px 0">'+(idx+1)+'. '+sectionKey+' — ('+ids.length+' soal)</h2>';
+  ids.forEach(function(qid){
+    const q = QUESTIONS.find(function(x){ return x.id===qid; });
+    const box = document.createElement('div'); box.className='q'; box.id='qbox_'+qid;
+    let html = '<h3>'+(order.indexOf(qid)+1)+'. '+q.q+'</h3><div class="options">';
+    for(var i=0;i<q.opts.length;i++){
+      var label = String.fromCharCode(65 + i);
+      var checked = (answers[qid]===i) ? 'checked' : '';
+      html += '<label><input type="radio" name="q_'+qid+'" value="'+i+'" '+checked+'> <strong>'+label+'.</strong> '+q.opts[i]+'</label>';
+    }
+    html += '</div><div class="fb" id="fb_'+qid+'"></div>';
+    box.innerHTML = html;
+    content.appendChild(box);
+  });
+}
+
+function setActiveSection(idx){
+  var btns = document.querySelectorAll('.section-btn');
+  btns.forEach(function(b,i){ b.classList.toggle('active', i===idx); });
+  renderSection(idx);
+}
+
+// Event delegation for answers
+document.body.addEventListener('change', function(e){ if(e.target && e.target.type==='radio'){ var name=e.target.name; if(name.indexOf('q_')===0){ var qid = Number(name.replace('q_','')); answers[qid] = Number(e.target.value); } } });
+
+// Scoring & download
+function finishExam(){
+  var total=0; var items=[];
+  for(var i=0;i<order.length;i++){
+    var qid = order[i]; var q = QUESTIONS.find(function(x){ return x.id===qid; });
+    var sel = (typeof answers[qid] === 'undefined') ? null : answers[qid];
+    var isCorrect = sel!==null && sel===q.answer;
+    if(isCorrect) total += 5;
+    items.push({number:i+1,id:qid,section:q.section,question:q.q,selected: sel===null?null:String.fromCharCode(65+sel),correct:String.fromCharCode(65+q.answer),isCorrect:isCorrect});
+  }
+  var payload = {generatedAt:(new Date()).toISOString(), score: total, items: items};
+  var blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'simulasi_upkp_report_'+Date.now()+'.json'; a.click(); URL.revokeObjectURL(url);
+  alert('Ringkasan diunduh. Total skor (asumsi 5 poin/benar): ' + total + ' / ' + (order.length*5));
+}
+
+// Buttons
+startBtn.addEventListener('click', function(){ setActiveSection(0); window.scrollTo({top:0,behavior:'smooth'}); });
+downloadBtn.addEventListener('click', finishExam);
+
+// Initialize first section
+setActiveSection(0);
+
+</script>
+</body>
+</html>
